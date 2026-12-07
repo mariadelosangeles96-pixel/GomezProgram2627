@@ -7,6 +7,7 @@ import java.util.Scanner;
  * con temperaturas iguales o inferiores a cero.
  *
  * @author María Gómez
+ * @version 1.0
  */
 public class Temperaturas {
     /**
