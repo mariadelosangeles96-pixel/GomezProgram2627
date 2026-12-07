@@ -6,7 +6,7 @@ public class Temperaturas {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int suma = 0;
-        int maxima = Integer.MIN_VALUE;
+        int maxima = Integer.MIN_VALUE; //debe empezar por debajo del mínimo permitido para admitir temperaturas negativas
         int diaMaxima = 0;
         int heladas = 0;
         for (int dia = 1; dia <= 7; dia++) {
@@ -14,7 +14,8 @@ public class Temperaturas {
             suma += temp;
             if (temp > maxima)
                 maxima = temp;
-            diaMaxima = dia;
+                diaMaxima = dia;    //solo se actualiza el día cuando encuentra una nueva máxima
+            }
             if (esHelada(temp)) {
                 heladas++;
             }
