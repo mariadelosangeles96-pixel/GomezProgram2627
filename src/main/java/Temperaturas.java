@@ -17,6 +17,13 @@ public class Temperaturas {
      */
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+
+        assert nombreDia(3).equals("miércoles")
+                : "El día 3 debe ser miércoles";
+
+        assert esHelada(0)
+                : "Una temperatura de 0 ºC debe contar como helada";
+
         int suma = 0;
         int maxima = Integer.MIN_VALUE; //debe empezar por debajo del mínimo permitido para admitir temperaturas negativas
         int diaMaxima = 0;
