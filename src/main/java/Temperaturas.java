@@ -21,6 +21,10 @@ public class Temperaturas {
             }
         }
         double media = calcularMedia(suma, 7);
+
+        assert Math.abs(media - ((double) suma / 7)) < 0.0001   //aserción para el error 5
+                : "La media calculada no conserva los decimales";
+
         System.out.printf("Media de la semana: %.1f ºC%n", media);
         System.out.println("Máxima: " + maxima + " ºC (" + nombreDia(diaMaxima) + ")");
         System.out.println("Días de helada: " + heladas);
@@ -36,7 +40,7 @@ public class Temperaturas {
                 break;
             case 3:
                 nombre = "miércoles";
-                break;
+                break;  //añadir un break para asignar "miércoles" y que no se ejecute el caso 4
             case 4:
                 nombre = "jueves";
                 break;
@@ -59,7 +63,8 @@ public class Temperaturas {
         return temp <= 0;
     }
     public static double calcularMedia(int suma, int dias) {
-        double media = suma / dias;
+        double media = (double) suma / dias;    //castear suma a double antes de hacer la división
+
         return media;
     }
     public static int leerEntero(Scanner sc, String mensaje, int min, int max) {
