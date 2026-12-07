@@ -6,7 +6,7 @@ public class Temperaturas {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int suma = 0;
-        int maxima = 0;
+        int maxima = Integer.MIN_VALUE;
         int diaMaxima = 0;
         int heladas = 0;
         for (int dia = 1; dia <= 7; dia++) {
