@@ -1,8 +1,20 @@
 import java.util.Scanner;
 /**
- * Registro de las temperaturas máximas de una semana.
+ * Programa para registrar y analizar las temperaturas máximas
+ * de los siete días de una semana.
+ *
+ * Calcula la temperatura media, la máxima y el número de días
+ * con temperaturas iguales o inferiores a cero.
+ *
+ * @author María Gómez
  */
 public class Temperaturas {
+    /**
+     * Ejecuta el programa, solicita las temperaturas y muestra
+     * los resultados del análisis semanal.
+     *
+     * @param args argumentos recibidos desde la línea de comandos
+     */
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int suma = 0;
@@ -29,6 +41,14 @@ public class Temperaturas {
         System.out.println("Máxima: " + maxima + " ºC (" + nombreDia(diaMaxima) + ")");
         System.out.println("Días de helada: " + heladas);
     }
+
+    /**
+     * Devuelve el nombre del día de la semana correspondiente
+     * al número recibido.
+     *
+     * @param dia número del día (1 para lunes y 7 para domingo)
+     * @return nombre del día o "desconocido" si el número no es válido
+     */
     public static String nombreDia(int dia) {
         String nombre;
         switch (dia) {
@@ -59,14 +79,40 @@ public class Temperaturas {
         }
         return nombre;
     }
+
+    /**
+     * Comprueba si una temperatura se considera día de helada.
+     *
+     * @param temp temperatura que se quiere comprobar
+     * @return true si la temperatura es menor o igual que cero
+     */
     public static boolean esHelada(int temp) {
         return temp <= 0;
     }
+
+    /**
+     * Calcula la media de las temperaturas registradas.
+     *
+     * @param suma suma de todas las temperaturas
+     * @param dias número de días utilizados en el cálculo
+     * @return temperatura media con decimales
+     */
     public static double calcularMedia(int suma, int dias) {
         double media = (double) suma / dias;    //castear suma a double antes de hacer la división
 
         return media;
     }
+
+    /**
+     * Solicita un número entero y comprueba que esté dentro
+     * del intervalo permitido.
+     *
+     * @param sc scanner utilizado para leer la entrada
+     * @param mensaje texto que se muestra al solicitar el dato
+     * @param min valor mínimo permitido
+     * @param max valor máximo permitido
+     * @return número entero validado
+     */
     public static int leerEntero(Scanner sc, String mensaje, int min, int max) {
         int valor = min - 1;
         do {
