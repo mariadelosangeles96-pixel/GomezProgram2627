@@ -56,7 +56,7 @@ public class Temperaturas {
         return nombre;
     }
     public static boolean esHelada(int temp) {
-        return temp < 0;
+        return temp <= 0;
     }
     public static double calcularMedia(int suma, int dias) {
         double media = suma / dias;
